@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "i2c_dev_func.h"
+#include "stm32f3xx_hal.h"
 
 I2C_TypeDef* i2c1 = (I2C_TypeDef *)I2C1_ADD;
 
@@ -33,8 +34,7 @@ static void MX_I2C1_Init(void);
 static void MX_USART2_UART_Init(void);
 
 int main(void)
-{
-  SystemClock_Config();
+{  SystemClock_Config();
 
   MX_GPIO_Init();
   MX_I2C1_Init();
@@ -53,7 +53,6 @@ int main(void)
     HAL_I2C_Master_Transmit(&hi2c1,0x18<<1,&reg,1,0);
     HAL_I2C_Master_Receive(&hi2c1,0x18<<1,data,2,0);
     #endif
-    HAL_Delay(1000);
   }
 
 }

@@ -5,7 +5,7 @@ extern I2C_TypeDef* i2c1;
 
 void i2c_transmit_data(uint8_t deviceadd, uint8_t reg, uint8_t *data, uint8_t num_bytes) { 
   /*Setting the Device Address, NBytes */
-  i2c1->CR2 |= deviceadd << 1 | num_bytes  << 16;
+  i2c1->CR2 = deviceadd << 1 | num_bytes  << 16;
 
   /*Setting peripheral register value for data transfer*/
   i2c1->TXDR = reg;
@@ -19,7 +19,7 @@ void i2c_transmit_data(uint8_t deviceadd, uint8_t reg, uint8_t *data, uint8_t nu
 
 void i2c_receive_data(uint8_t deviceadd, uint8_t reg, uint8_t *data, uint8_t num_bytes) { 
   /*Setting the Device Address, NBytes */
-  i2c1->CR2 |= (deviceadd) << 1 | num_bytes  << 16 | READ_ENABLE_BIT;
+  i2c1->CR2 = (deviceadd) << 1 | num_bytes  << 16 | READ_ENABLE_BIT;
 
   /*Send Start Condition*/
   i2c1->CR2 |= START_BIT;
@@ -40,10 +40,10 @@ void write_data(uint8_t *data, uint8_t num_bytes) {
 }
 
 void read_data(uint8_t *data, uint8_t num_bytes) {
-  int i;
+  int i = 0;
   for(i=0;i<num_bytes;i++) {
-    HAL_Delay(100);
-    data[i] = i2c1->RXDR;
+      data[i] = i2c1->RXDR;
+      HAL_Delay(50);
   }
 }
 

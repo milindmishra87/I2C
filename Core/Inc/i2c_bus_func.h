@@ -28,6 +28,7 @@
 #define PE_ENABLE_BIT (1<<0)
 #define READ_ENABLE_BIT (1<<10)
 #define NACK_BIT        (1<<4)
+#define TC_BIT         (1<<6)
 
 void Error_Handler(void);
 
